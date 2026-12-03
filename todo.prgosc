@@ -1,0 +1,53 @@
+#! name: todo
+#! version: 1.0
+#! description: A to-do list saved in ~/todo.txt
+#! author: OSC.os
+
+let file = "~/todo.txt"
+let items = []
+if exists(file) then
+    for line in split(read(file), "\n") do
+        if line != "" then
+            push(items, line)
+        end
+    end
+end
+
+func save()
+    write(file, join(items, "\n") + "\n")
+end
+
+func show()
+    if len(items) == 0 then
+        print "Nothing to do!"
+    end
+    let n = 1
+    for item in items do
+        print str(n) + ". " + item
+        n = n + 1
+    end
+end
+
+if len(args) == 0 then
+    show()
+    print "usage: todo add <text> | todo done <number>"
+elif args[0] == "add" then
+    let words = []
+    for i in 1 to len(args) - 1 do
+        push(words, args[i])
+    end
+    push(items, join(words, " "))
+    save()
+    show()
+elif args[0] == "done" then
+    let n = num(args[1])
+    let kept = []
+    for i in 0 to len(items) - 1 do
+        if i != n - 1 then
+            push(kept, items[i])
+        end
+    end
+    items = kept
+    save()
+    show()
+end

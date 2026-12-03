@@ -1,0 +1,15 @@
+#! name: clock
+#! version: 1.0
+#! description: Shows the date and time a few times
+#! author: OSC.os
+
+let times = 3
+if len(args) > 0 then
+    times = num(args[0])
+end
+for i in 1 to times do
+    print "The time is " + now()
+    if i < times then
+        sleep(1)
+    end
+end

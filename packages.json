@@ -1,0 +1,9 @@
+{
+  "packages": [
+    {"name": "clock", "version": "1.0", "description": "Shows the date and time", "url": "clock.prgosc"},
+    {"name": "todo", "version": "1.0", "description": "A to-do list saved in ~/todo.txt", "url": "todo.prgosc"}
+  ],
+  "os": [
+    {"name": "OSC.os", "version": "1.0", "description": "The original OSC.os", "url": "osc-os-1.0.zip"}
+  ]
+}
