@@ -4,6 +4,7 @@
     {"name": "todo", "version": "1.0", "description": "A to-do list saved in ~/todo.txt", "url": "todo.prgosc"}
   ],
   "os": [
-    {"name": "OSC.os", "version": "1.0", "description": "The original OSC.os", "url": "osc-os-1.0.zip"}
+    {"name": "OSC.os", "version": "1.0", "description": "The original OSC.os", "url": "osc-os-1.0.zip"},
+    {"name": "NovaOS", "version": "1.0", "description": "A colorful desktop with apps and games", "url": "nova-os-1.0.zip"}
   ]
 }
