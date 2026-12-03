@@ -1,0 +1,10 @@
+-- name: clock
+-- version: 2.0
+-- description: Shows the date and time (Nen version)
+-- author: OSC.os
+set times = 3
+when len(args) > 0 and text.isnum(args[0]) { times = int(args[0]) }
+each i in 1..times {
+    say "The time is " & time.now()
+    when i < times { time.sleep(1) }
+}

@@ -1,0 +1,36 @@
+-- name: todo
+-- version: 2.0
+-- description: A to-do list saved in ~/todo.txt (Nen version)
+-- author: OSC.os
+set file = "~/todo.txt"
+set items = []
+when fs.exists(file) {
+    each line in text.lines(fs.read(file)) {
+        when text.trim(line) != "" { push(items, line) }
+    }
+}
+
+fn save() { fs.write(file, text.join(items, "\n") & "\n") }
+
+fn show() {
+    when len(items) == 0 { say "Nothing to do!" }
+    each i, item in items { say "{i + 1}. {item}" }
+}
+
+when len(args) == 0 {
+    show()
+    say "usage: todo add <text> | todo done <number>"
+} orwhen args[0] == "add" {
+    push(items, text.join(slice(args, 1), " "))
+    save()
+    show()
+} orwhen args[0] == "done" {
+    when len(args) < 2 or not text.isnum(args[1]) { fail "usage: todo done <number>" }
+    set n = int(args[1])
+    when n < 1 or n > len(items) { fail "there's no item {n}" }
+    pop(items, n - 1)
+    save()
+    show()
+} else {
+    fail "usage: todo add <text> | todo done <number>"
+}
